@@ -1,284 +1,174 @@
-# BÀI 7: Mail Merge & Tự Động Hóa
+# Bài 2.5: Định dạng có điều kiện (Conditional Formatting) — Tô màu cảnh báo deadline
 
 ---
 
-## 1. STORYTELLING: "Gửi 200 Thư Mời, Gõ Thủ Công Từng Ngày"
+## PHẦN A: STORYTELLING
 
-Em Hương — nhân viên sự kiện tại công ty du lịch — kể: "Sếp giao em gửi 200 thư mời tham dự sự kiện. Mỗi thư phải cá nhân hóa: 'Kính gửi Anh Nguyễn Văn A', 'Kính gửi Chị Trần Thị B'... Em ngồi gõ từng thư một. 200 thư, mất 2 ngày. Sếp bảo: 'Sao không dùng Mail Merge?' Em hỏi: 'Mail Merge là gì?' Sếp cười: 'Em biết Writer không? Writer có tính năng tự động tạo thư từ danh sách!'"
+### "Deadline 30 dự án, không biết dự án nào sắp hết hạn!"
 
-Hương đã khám phá ra **Mail Merge** — tính năng giúp bạn tạo hàng trăm thư cá nhân chỉ trong vài phút. Từ một template thư và một danh sách dữ liệu, Writer sẽ tự động điền tên, địa chỉ, số điện thoại vào từng thư.
+Em Phong — nhân viên PM — quản lý 30 dự án trên Calc. Cột "Hạn chót" chứa ngày deadline. Mỗi tuần, Phong phải ngồi check từng dòng xem dự án nào sắp hết hạn. Mất 30 phút!
 
-Bài này sẽ hướng dẫn bạn cách dùng **Mail Merge** và các tính năng **tự động hóa** khác trong Writer.
+Mình hướng dẫn: "Dùng **Conditional Formatting** — tô màu tự động: đỏ nếu quá hạn, vàng nếu còn 7 ngày, xanh nếu còn an toàn. Chỉ cần nhìn màu là biết ngay!"
 
 ---
 
-## 2. KHÁI NIỆM
+## PHẦN B: KHÁI NIỆM CỐT LÕI
 
 ### Metadata
 
 | Thuộc tính | Giá trị |
 |---|---|
-| Chủ đề | Mail Merge & Tự Động Hóa Trong Writer |
-| Đối tượng | Nhân viên văn phòng, Marketing |
-| Độ khó | ⭐⭐⭐ (Trung bình) |
-| Thời gian học | 60 phút |
-| Tiên quyết | Bài 3, 4, 5 |
-| Từ khóa | Mail Merge, Database, Fields, AutoText, AutoCorrect, Find & Replace |
+| **Hook** | 30 deadline, check tay mất 30 phút |
+| **Prerequisites** | Bài 2.1-2.4 |
+| **Outcomes** | Conditional Formatting: Color Scale, Data Bar, Icon Set, Custom formula |
 
-### 5-Min Review
-
-Trong 5 phút, bạn cần nhớ:
-
-1. **Mail Merge** = Tạo thư cá nhân hóa từ template + danh sách dữ liệu
-2. **Data Source** = Nguồn dữ liệu (Calc spreadsheet, CSV, database)
-3. **Fields** = Trường dữ liệu cần chèn (tên, địa chỉ, số điện thoại)
-4. **AutoText** = Đoạn văn bản mẫu, chèn nhanh bằng shortcut
-5. **AutoCorrect** = Tự động sửa lỗi chính tả khi gõ
-
-### ASCII Art: Mail Merge Process
-
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                    MAIL MERGE PROCESS                           │
-├─────────────────────────────────────────────────────────────────┤
-│                                                                 │
-│  BƯỚC 1: TẠO DATA SOURCE                                        │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │  Tạo file Calc (.ods) hoặc CSV với dữ liệu:           │   │
-│  │  ┌──────┬──────────┬────────────┬────────────┐         │   │
-│  │  │ ID   │ Tên      │ Địa Chỉ    │ Điện Thoại  │         │   │
-│  │  ├──────┼──────────┼────────────┼────────────┤         │   │
-│  │  │ 1    │ Nguyễn A │ Hà Nội     │ 0901234567 │         │   │
-│  │  │ 2    │ Trần B   │ TP.HCM     │ 0912345678 │         │   │
-│  │  │ 3    │ Lê C     │ Đà Nẵng    │ 0923456789 │         │   │
-│  │  └──────┴──────────┴────────────┴────────────┘         │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                          │                                      │
-│                          ▼                                      │
-│  BƯỚC 2: TẠO TEMPLATE THƯ                                       │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │  Kính gửi <Tên>,                                       │   │
-│  │                                                         │   │
-│  │  Công ty ABC trân trọng mời quý khách tham dự...      │   │
-│  │                                                         │   │
-│  │  Địa chỉ: <Địa Chỉ>                                   │   │
-│  │  Liên hệ: <Điện Thoại>                                 │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                          │                                      │
-│                          ▼                                      │
-│  BƯỚC 3: MAIL MERGE                                             │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │  Tools → Mail Merge Wizard                             │   │
-│  │  → Chọn data source                                   │   │
-│  │  → Chèn fields vào template                            │   │
-│  │  → Preview kết quả                                    │   │
-│  │  → Export: File mới, Email, hoặc Print                 │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                          │                                      │
-│                          ▼                                      │
-│  BƯỚC 4: KẾT QUẢ                                                │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │  Thư 1: "Kính gửi Nguyễn A..."                       │   │
-│  │  Thư 2: "Kính gửi Trần B..."                         │   │
-│  │  Thư 3: "Kính gửi Lê C..."                           │   │
-│  │  → 200 thư cá nhân hóa trong 5 phút!                  │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                                                                 │
-└─────────────────────────────────────────────────────────────────┘
-```
-
----
-
-## 3. THỰC HÀNH
-
-### Bài tập 1: Chuẩn Bị Data Source
-
-**Tạo file Calc với dữ liệu:**
-```
-1. Mở Calc
-2. Tạo bảng:
-   ┌──────┬──────────┬────────────┬──────────────┐
-   │ ID   │ HoTen    │ DiaChi     │ DienThoai    │
-   ├──────┼──────────┼────────────┼──────────────┤
-   │ 1    │ Nguyễn A │ Hà Nội     │ 0901234567   │
-   │ 2    │ Trần B   │ TP.HCM     │ 0912345678   │
-   │ 3    │ Lê C     │ Đà Nẵng    │ 0923456789   │
-   │ 4    │ Phạm D   │ Hải Phòng  │ 0934567890   │
-   │ 5    │ Hoàng E  │ Cần Thơ    │ 0945678901   │
-   └──────┴──────────┴────────────┴──────────────┘
-3. Lưu file: "DanhSachKhachHang.ods"
-```
-
-### Bài tập 2: Tạo Template Thư
-
-**Mở Writer → Gõ template:**
-```
-Kính gửi [Tên Khách Hàng],
-
-Công ty ABC trân trọng mời quý khách tham dự Sự kiện Ra Mắt Sản Phẩm Mới
-được tổ chức vào ngày 15/07/2026 tại Trung tâm Hội nghị Quốc gia, Hà Nội.
-
-Địa chỉ: [Địa Chỉ Khách Hàng]
-Liên hệ: [Điện Thoại Khách Hàng]
-
-Trân trọng,
-Phòng Marketing - Công ty ABC
-```
-
-### Bài tập 3: Chạy Mail Merge
-
-**Bước 1: Kết nối Data Source**
-```
-1. Tools → Mail Merge Wizard
-2. Step 1: "Select starting document"
-   - Chọn "Use the current document"
-   - Next
-```
-
-**Bước 2: Chọn Data Source**
-```
-3. Step 2: "Select document type"
-   - Chọn "Letter"
-   - Next
-4. Step 3: "Insert address block"
-   - "This document should contain an address block"
-   - Chọn data source: "DanhSachKhachHang.ods"
-   - Next
-```
-
-**Bước 3: Chèn Fields**
-```
-5. Step 4: "Create salutation"
-   - Greeting line: "Kính gửi <HoTen>,"
-   - Next
-6. Step 5: "Insert merge fields"
-   - Highlight "[Tên Khách Hàng]" → Insert → Database Field → HoTen
-   - Highlight "[Địa Chỉ Khách Hàng]" → Insert → Database Field → DiaChi
-   - Highlight "[Điện Thoại Khách Hàng]" → Insert → Database Field → DienThoai
-   - Next
-```
-
-**Bước 4: Preview & Export**
-```
-7. Step 6: "Preview merge"
-   - Xem trước từng thư → Kiểm tra dữ liệu
-   - Next
-8. Step 7: "Print or save merged document"
-   - Chọn: "Save merged document" hoặc "Print merged document"
-   - Save → Tạo file mới với tất cả 200 thư
-```
-
-### Bài tập 4: AutoText
-
-**Tạo AutoText:**
-```
-1. Gõ đoạn văn bản mẫu: "Trân trọng,Phòng Marketing - Công ty ABC"
-2. Chọn toàn bộ đoạn
-3. Insert → AutoText
-4. New → Tên: "Signature"
-5. OK
-```
-
-**Dùng AutoText:**
-```
-1. Gõ "Signature"
-2. Nhấn F3
-3. AutoText tự động chèn đoạn văn!
-```
-
-### Bài tập 5: AutoCorrect
-
-**Cấu hình AutoCorrect:**
-```
-1. Tools → AutoCorrect Options
-2. Tab "Replace":
-   - Thêm rule: "OO" → "OpenOffice"
-   - Thêm rule: "TN" → "Trân trọng,"
-3. Tab "Options":
-   - Tích: "Correct TWo INitial CApitals" ✅
-   - Tích: "Capitalize first letter of every sentence" ✅
-4. OK
-```
-
----
-
-## 4. INFOGRAPHIC + CHEATSHEET
-
-### Mail Merge Fields
+### Conditional Formatting Types
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│              MAIL MERGE FIELDS                               │
+│           CONDITIONAL FORMATTING TYPES                      │
 ├─────────────────────────────────────────────────────────────┤
 │                                                             │
-│  CÁCH 1: DÙNG MAIL MERGE WIZARD                             │
-│  Tools → Mail Merge Wizard → 7 steps                       │
+│  COLOR SCALE:                                               │
+│  🔴 < 50   🟡 50-80   🟢 > 80                            │
+│  → Gradient màu từ thấp đến cao                           │
 │                                                             │
-│  CÁCH 2: CHÈN FIELD THỦ CÔNG                                │
-│  Insert → Field → Database                                  │
-│  → Chọn Table → Chọn Field                                  │
+│  DATA BAR:                                                  │
+│  ████████░░░░  80%                                         │
+│  █████░░░░░░░  50%                                         │
+│  → Thanh bar hiển thị tỷ lệ                               │
 │                                                             │
-│  CÁCH 3: DÙNG DATABASE SOURCE                               │
-│  View → Data Sources → Kéo field vào document              │
+│  ICON SET:                                                  │
+│  🟢 90-100  🟡 70-89  🔴 < 70                             │
+│  → Biểu tượng theo giá trị                                │
 │                                                             │
-│  FIELD TYPES:                                               │
-│  ┌──────────────────┬───────────────────────────────────┐  │
-│  │ Field            │ Mô tả                              │  │
-│  ├──────────────────┼───────────────────────────────────┤  │
-│  │ Database Field   │ Tên, Địa chỉ, SĐT từ data source │  │
-│  │ Page Number      │ Số trang hiện tại                  │  │
-│  │ Date             │ Ngày hiện tại                      │  │
-│  │ Time             │ Giờ hiện tại                       │  │
-│  │ Sheet Name       │ Tên sheet Calc                     │  │
-│  └──────────────────┴───────────────────────────────────┘  │
+│  CUSTOM FORMULA:                                            │
+│  → =AND(A1>0, A1<7) → Còn dưới 7 ngày                   │
+│  → =A1<TODAY() → Quá hạn                                  │
+│  → Linh hoạt nhất                                          │
 │                                                             │
 └─────────────────────────────────────────────────────────────┘
 ```
 
-### Best Practices
+### 5-Minute Review
+
+| Thao tác | Đường dẫn Menu | Phím tắt |
+|---|---|---|
+| Conditional Formatting | Format → Conditional Formatting | — |
+| Color Scale | Format → Conditional → Color Scale | — |
+| Data Bar | Format → Conditional → Data Bar | — |
+| Icon Set | Format → Conditional → Icon Set | — |
+| Custom Formula | Format → Conditional → Formula | — |
+
+---
+
+## PHẦN C: THỰC HÀNH TỪNG BƯỚC
+
+### Các bước thao tác
+
+**Bước 1: Tô màu theo giá trị**
 
 ```
-✅ NÊN:
-  → Tidy data source trước khi Mail Merge
-  → Dùng tên field ngắn gọn, không dấu cách
-  → Preview trước khi in/export
-  → Tạo AutoText cho các đoạn thường dùng
-  → Cấu hình AutoCorrect phù hợp
+1. Chọn cột "Điểm đánh giá" (C2:C50)
+2. Format → Conditional Formatting
+3. Condition 1: Value < 50 → Background: Red
+4. Add Condition: Value >= 50 AND Value < 80 → Background: Yellow
+5. Add Condition: Value >= 80 → Background: Green
+6. OK
+```
 
-❌ KHÔNG nên:
-  → Gõ 200 thư thủ công (dùng Mail Merge!)
-  → Bỏ qua bước Preview
-  → Dùng data source có dữ liệu trống
-  → Không kiểm tra lại file export
+**Bước 2: Tô màu theo deadline**
+
+```
+1. Chọn cột "Hạn chót" (D2:D50)
+2. Format → Conditional → Custom Formula
+3. Formula: =D2<TODAY()
+4. Background: Red → Quá hạn!
+5. Add: =AND(D2>=TODAY(), D2-TODAY()<=7)
+6. Background: Yellow → Còn 7 ngày!
+7. Add: =D2-TODAY()>7
+8. Background: Green → Còn an toàn
+```
+
+**Bước 3: Data Bar**
+
+```
+1. Chọn cột "Doanh thu"
+2. Format → Conditional → Data Bar
+3. Color: Blue
+4. OK → Ô có số lớn → thanh bar dài hơn
+```
+
+**Bước 4: Icon Set**
+
+```
+1. Chọn cột "Đánh giá"
+2. Format → Conditional → Icon Set
+3. Chọn: 3 Arrows (Colored)
+4. OK → Icon ↑ ↓ hiển thị theo giá trị
 ```
 
 ---
 
-## 5. YOUTUBE SCRIPT
+## PHẦN D: BLUEPRINT INFOGRAPHIC + CHEATSHEET
 
-### Hook (30 giây)
-"Bạn được giao gửi 200 thư mời, mỗi thư phải cá nhân hóa tên, địa chỉ. Bạn ngồi gõ từng thư một? Đủ rồi! Hôm nay mình sẽ hướng dẫn bạn Mail Merge — cách tạo 200 thư cá nhân chỉ trong 5 phút bằng Writer."
+### 🎨 Bố cục tổng thể
 
-### Concept (2 phút)
-- Mail Merge = Template + Data Source → Thư cá nhân hóa
-- Data Source: File Calc hoặc CSV
-- Template: Thư mẫu với fields
-- AutoText: Đoạn văn chèn nhanh bằng F3
-- AutoCorrect: Tự động sửa lỗi khi gõ
+```
+┌─────────────────────────────────────────────────────────────┐
+│         CONDITIONAL FORMATTING CHEAT SHEET                  │
+├─────────────────────────────────────────────────────────────┤
+│  ┌──────────────┬───────────────────────────────────────┐  │
+│  │ Type         │ Sử dụng cho                           │  │
+│  ├──────────────┼───────────────────────────────────────┤  │
+│  │ Color Scale  │ Nhiệt đồ, bảng số liệu              │  │
+│  │ Data Bar     │ So sánh nhanh giá trị                │  │
+│  │ Icon Set     │ Đánh giá, xếp hạng                   │  │
+│  │ Custom       │ Condition phức tạp (AND, OR, IF)     │  │
+│  └──────────────┴───────────────────────────────────────┘  │
+│                                                             │
+│  DEADLINE COLOR:                                            │
+│  🔴 Quá hạn:     =A1<TODAY()                             │
+│  🟡 Còn 7 ngày:  =AND(A1>=TODAY(), A1-TODAY()<=7)       │
+│  🟢 Còn an toàn: =A1-TODAY()>7                           │
+│                                                             │
+│  ✅ Dùng Custom Formula cho condition phức tạp             │
+│  ✅ Tô màu TRƯỚC khi có dữ liệu — tự động cập nhật      │
+└─────────────────────────────────────────────────────────────┘
+```
 
-### Live Demo (4 phút)
-1. Tạo file Calc với 5 khách hàng
-2. Tạo template thư trong Writer
-3. Tools → Mail Merge Wizard → 7 steps
-4. Chèn fields: HoTen, DiaChi, DienThoai
-5. Preview → Export → Kiểm tra kết quả
-6. Tạo AutoText → Gõ "Signature" + F3
+### 💡 "AHA!" Moment
 
-### Pro-Tip (30 giây)
-"Mẹo: Sau khi Mail Merge xong, bạn có thể export trực tiếp sang PDF rồi gửi email hàng loạt. Tools → Mail Merge Wizard → Step 7 → 'Send merged document as email' → Writer sẽ gửi email tự động cho từng người trong danh sách!"
+> **Mẹo gấp 10 lần:** Conditional Formatting hoạt động **tự động** — khi dữ liệu thay đổi, màu sắc tự cập nhật. Không cần check thủ công!
 
-### Outro (30 giây)
-"Vậy là bạn đã biết cách dùng Mail Merge và AutoText trong Writer. Từ giờ, mỗi lần cần gửi thư cá nhân hóa, bạn chỉ cần 5 phút thay vì 2 ngày! Bài tiếp theo, mình sẽ hướng dẫn Review, Comment, và Track Changes — những tính năng cần thiết khi làm việc nhóm. Like & Subscribe!"
+### 📋 CheatSheet Phím tắt Bài 2.5
+
+| Phím tắt | Hành động |
+|---|---|
+| `Format → Conditional` | Mở Conditional Formatting |
+| `TODAY()` | Ngày hiện tại trong formula |
 
 ---
-*Bài 7: Mail Merge & Tự Động Hóa — Giáo Trình OpenOffice Toàn Diện*
+
+## PHẦN E: YOUTUBE VIDEO SCRIPT
+
+### ⏱️ Hook (30s)
+
+> "Bạn quản lý 30 deadline, check tay mất 30 phút? Hôm nay mình sẽ hướng dẫn **Conditional Formatting** — tô màu tự động: đỏ quá hạn, vàng sắp hết hạn, xanh an toàn!"
+
+### 💻 Thân bài (Live Demo)
+
+| Thời gian | Thao tác | Lời thoại |
+|---|---|---|
+| 0:30 | Conditional → 3 colors | "Tô màu theo giá trị" |
+| 0:50 | Custom: =A1<TODAY() | "Tô đỏ nếu quá hạn" |
+| 1:10 | Custom: =AND(...) | "Tô vàng nếu còn 7 ngày" |
+| 1:30 | Data Bar | "Thanh bar trực quan" |
+| 1:50 | Icon Set | "Biểu tượng đánh giá" |
+
+### 👋 Outro
+
+> "Kết thúc Giai đoạn 2.1! Bài tiếp theo, mình sẽ bắt đầu **Giai đoạn 2.2: Các hàm xử lý chuỗi**. Like & Subscribe!"
+
+---
+*Bài 2.5: Conditional Formatting — ROADMAP OpenOffice*

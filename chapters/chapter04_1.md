@@ -1,225 +1,119 @@
-# BÀI 15: Impress Cơ Bản — Tạo Slide
+# Bài 4.1: Theo dõi chỉnh sửa (Record Changes) & Nhận xét (Comments)
 
 ---
 
-## 1. STORYTELLING: "Trình Chiệu 10 Slide, Sếp Lắc Đầu: 'Thiếu Professional'"
+## PHẦN A: STORYTELLING
 
-Em Bảo — nhân viên kinh doanh tại công ty công nghệ — kể: "Mình chuẩn bị 10 slide trình bày sản phẩm cho khách hàng. Mình nghĩ slide đơn giản: bullet points, mỗi slide 5-6 dòng text. Kết quả? Khách hàng nhìn slide rồi... nhìn điện thoại. Sếp sau đó bảo: 'Slide của em như bài tập về nhà, không phải presentation chuyên nghiệp!'"
+### "Bản thảo mất hết comment của thầy — export PDF không giữ comment!"
 
-Bảo đã mắc lỗi phổ biến nhất: **đưa quá nhiều text lên slide**. Slide trình bày KHÔNG PHẢI là document — nó là Visual Aid (hỗ trợ trực quan). Slide tốt phải có: ít text, nhiều hình ảnh, màu sắc hài hòa, font lớn.
+Em Linh — sinh viên — nộp bản thảo luận văn cho thầy. Thầy review, thêm comment gợi ý sửa. Em nhận lại file, mở ra... không thấy comment nào! Thầy nói: "Em export PDF rồi gửi lại thầy. Comment nằm trong file .odt, export PDF sẽ mất!"
 
-Bài này sẽ hướng dẫn bạn cách tạo slide chuyên nghiệp trong Impress.
+Linh cần biết: (1) Cách export PDF giữ comment, (2) Cách dùng Record Changes để theo dõi sửa đổi.
 
 ---
 
-## 2. KHÁI NIỆM
-
-### Metadata
+## PHẦN B: KHÁI NIỆM CỐT LÕI
 
 | Thuộc tính | Giá trị |
 |---|---|
-| Chủ đề | Impress Cơ Bản — Tạo Slide |
-| Đối tượng | Nhân viên văn phòng, Sinh viên |
-| Độ khó | ⭐⭐ (Cơ bản) |
-| Thời gian học | 60 phút |
-| Tiên quyết | Bài 1, 2 |
-| Từ khóa | Slide, Layout, Text Box, Image, Shape, Slide Sorter, Master Slide |
+| **Hook** | Export PDF mất comment |
+| **Prerequisites** | Bài 1.1-3.6 |
+| **Outcomes** | Comment, Record Changes, Accept/Reject, Export PDF giữ comment |
 
-### 5-Min Review
-
-Trong 5 phút, bạn cần nhớ:
-
-1. **Slide Layout** = Cấu trúc slide (Title, Content, Two Content, Blank)
-2. **Text Box** = Insert → Text Box → Kéo → Gõ text
-3. **Image** = Insert → Image → Chọn file
-4. **Shape** = Insert → Basic Shapes / Stars / Arrows
-5. **Slide Sorter** = Chế độ xem tất cả slide (View → Slide Sorter)
-
-### ASCII Art: Impress Interface
+### Comment vs Record Changes
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                    IMPRESS INTERFACE                            │
-├─────────────────────────────────────────────────────────────────┤
-│                                                                 │
-│  ┌──────────┬──────────────────────────────────────────────┐   │
-│  │ Slide 1  │                                              │   │
-│  │ ┌──────┐ │          SLIDE EDITING AREA                  │   │
-│  │ │Slide │ │                                              │   │
-│  │ │  1   │ │   ┌─────────────────────────────────────┐   │   │
-│  │ └──────┘ │   │                                     │   │   │
-│  │ ┌──────┐ │   │   Tiêu Đề Slide                    │   │   │
-│  │ │Slide │ │   │                                     │   │   │
-│  │ │  2   │ │   │   • Bullet point 1                  │   │   │
-│  │ └──────┘ │   │   • Bullet point 2                  │   │   │
-│  │ ┌──────┐ │   │   • Bullet point 3                  │   │   │
-│  │ │Slide │ │   │                                     │   │   │
-│  │ │  3   │ │   └─────────────────────────────────────┘   │   │
-│  │ └──────┘ │                                              │   │
-│  │          │                                              │   │
-│  │  SLIDE   │                                              │   │
-│  │  PANEL   │                                              │   │
-│  └──────────┴──────────────────────────────────────────────┘   │
-│                                                                 │
-│  SLIDE LAYOUTS:                                                │
-│  ┌─────────┬─────────┬─────────┬─────────┬─────────┐          │
-│  │ Title   │ Title + │ Title + │ Title + │ Title   │          │
-│  │ Slide   │ Content │ 2 Col  │ Image   │ Blank   │          │
-│  │ ┌─────┐ │ ┌─────┐ │ ┌──┬──┐│ ┌─────┐ │ ┌─────┐ │          │
-│  │ │TITLE│ │ │TITLE│ │ │  │  ││ │TITLE│ │ │     │ │          │
-│  │ │     │ │ ├─────┤ │ │  │  ││ ├─────┤ │ │     │ │          │
-│  │ │     │ │ │     │ │ │  │  ││ │ 🖼️  │ │ │     │ │          │
-│  │ └─────┘ │ └─────┘ │ └──┴──┘│ └─────┘ │ └─────┘ │          │
-│  └─────────┴─────────┴─────────┴─────────┴─────────┘          │
-│                                                                 │
-└─────────────────────────────────────────────────────────────────┘
+COMMENT: Ghi chú bên lề, không thay đổi nội dung
+→ Insert → Comment (Ctrl+Alt+C)
+
+RECORD CHANGES: Ghi lại mọi thay đổi (thêm, xóa, sửa)
+→ Edit → Track Changes → Record Changes (Ctrl+Shift+C)
+→ Text bị xóa: màu đỏ, gạch ngang
+→ Text thêm mới: màu xanh, underline
+
+ACCEPT/REJECT:
+→ Edit → Track Changes → Accept or Reject Changes
 ```
 
 ---
 
-## 3. THỰC HÀNH
+## PHẦN C: THỰC HÀNH TỪNG BƯỚC
 
-### Bài tập 1: Tạo Slide Đầu Tiên
-
-```
-1. Mở Impress
-2. Chọn Layout: "Title Slide" (slide đầu tiên)
-3. Click "Click to add title" → Gõ: "GIỚI THIỆU SẢN PHẨM MỚI"
-4. Click "Click to add subtitle" → Gõ: "Công Ty ABC — Tháng 7/2026"
-5. Format: Title Arial 36pt Bold, Subtitle Arial 18pt
-```
-
-### Bài tập 2: Thêm Slide Mới
+**Bước 1: Thêm Comment**
 
 ```
-1. Slide → Insert Slide (hoặc Ctrl+M)
-2. Chọn Layout: "Title, Content"
-3. Click title → Gõ: "Tính Năng Nổi Bật"
-4. Click content → Gõ bullet points:
-   - Tính năng 1: Tốc độ xử lý nhanh gấp 3 lần
-   - Tính năng 2: Giao diện thân thiện
-   - Tính năng 3: Bảo mật đa lớp
-   - Tính năng 4: Hỗ trợ 24/7
+1. Chọn đoạn văn cần comment
+2. Insert → Comment (Ctrl+Alt+C)
+3. Gõ nội dung comment
+4. Right-click comment → Reply
 ```
 
-### Bài tập 3: Chèn Ảnh
+**Bước 2: Bật Record Changes**
 
 ```
-1. Insert → Image
-2. Chọn file ảnh sản phẩm
-3. Resize: Kéo corner handle giữ tỷ lệ
-4. Di chuyển: Kéo ảnh vào vị trí mong muốn
-5. Right-click → Position and Size → Đặt chính xác:
-   - Position: X=10cm, Y=8cm
-   - Size: Width=15cm, Height=10cm
+1. Edit → Track Changes → Record Changes (Ctrl+Shift+C)
+2. Thêm chữ mới → Hiện màu xanh, underline
+3. Xóa chữ → Hiện màu đỏ, gạch ngang
 ```
 
-### Bài tập 4: Chèn Shape
+**Bước 3: Accept/Reject**
 
 ```
-1. Insert → Basic Shapes → Rectangle
-2. Kéo rectangle trên slide
-3. Right-click → Area:
-   - Color: Dark Blue (#0E2841)
-   - Transparency: 20%
-4. Right-click → Text → Gõ: "ƯU ĐÃI ĐẶC BIỆT"
-5. Format text: White, Bold, 20pt
+1. Edit → Track Changes → Accept or Reject Changes
+2. Duyệt từng thay đổi:
+   - Accept: Giữ thay đổi
+   - Reject: Quay lại nội dung cũ
+   - Accept All: Chấp nhận tất cả
 ```
 
-### Bài tập 5: Slide Sorter & Duplicate
+**Bước 4: Export PDF giữ Comment**
 
 ```
-1. View → Slide Sorter → Xem tất cả slide dạng thumbnail
-2. Right-click slide → Duplicate Slide → Nhân bản
-3. Drag & drop slide để sắp xếp lại thứ tự
-4. Double-click slide → Quay lại edit mode
+1. File → Export as PDF
+2. Tab "Initial View":
+   - Show: Comments ✅
+3. Export → PDF giữ comment!
 ```
 
 ---
 
-## 4. INFOGRAPHIC + CHEATSHEET
-
-### Slide Design Rules
+## PHẦN D: BLUEPRINT INFOGRAPHIC + CHEATSHEET
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│              SLIDE DESIGN RULES                              │
+│         COMMENT & TRACK CHANGES CHEAT SHEET                 │
 ├─────────────────────────────────────────────────────────────┤
+│  COMMENT:          Insert → Comment (Ctrl+Alt+C)           │
+│  TRACK CHANGES:    Edit → Track Changes → Record           │
+│  ACCEPT/REJECT:    Edit → Track Changes → Accept/Reject    │
+│  EXPORT PDF:       File → Export as PDF → Show: Comments   │
 │                                                             │
-│  📏 QUY TẮC 6×6:                                            │
-│  → Tối đa 6 bullet points per slide                        │
-│  → Tối đa 6 words per bullet point                         │
-│  → Nếu nhiều hơn → Chia thành nhiều slide                  │
-│                                                             │
-│  📏 QUY TẮC 1-6-6:                                         │
-│  → 1 ý tưởng chính per slide                               │
-│  → 6 bullet points maximum                                 │
-│  → 6 words per bullet maximum                              │
-│                                                             │
-│  📏 QUY TẮC 10-20-30 (Guy Kawasaki):                       │
-│  → 10 slides maximum                                       │
-│  → 20 phút maximum (presentation)                          │
-│  → 30pt minimum font size                                  │
-│                                                             │
-│  🎨 MÀU SẮC:                                                │
-│  → Nền tối + text sáng HOẶC nền sáng + text tối          │
-│  → Không quá 3-4 màu trên 1 slide                          │
-│  → Dùng color picker để đảm bảo harmony                   │
-│                                                             │
-│  📝 FONT:                                                    │
-│  → Title: 36-44pt                                          │
-│  → Subtitle: 24-28pt                                       │
-│  → Content: 18-24pt                                        │
-│  → Caption: 14-16pt                                        │
-│                                                             │
+│  ✅ Bật Track Changes khi review文档                       │
+│  ✅ Export PDF giữ comment (Include Comments ✅)            │
+│  ✅ Accept/Reject TRƯỚC khi submit bản cuối                │
 └─────────────────────────────────────────────────────────────┘
 ```
 
-### Best Practices
-
-```
-✅ NÊN:
-  → Ít text, nhiều hình ảnh
-  → Dùng bullet points thay vì đoạn văn
-  → Font lớn (≥18pt)
-  → Màu sắc hài hòa, consistency
-  → Thêm transitions nhẹ nhàng
-  → Practice trước khi trình bày
-
-❌ KHÔNG nên:
-  → Đọc slide word-for-word
-  → Quá nhiều bullet points (>6)
-  → Font nhỏ (<18pt)
-  → Quá nhiều hiệu ứng/animation
-  → Dùng clip art lỗi thời
-```
-
 ---
 
-## 5. YOUTUBE SCRIPT
+## PHẦN E: YOUTUBE VIDEO SCRIPT
 
-### Hook (30 giây)
-"Bạn tạo slide 10 bullet points, mỗi bullet 2 dòng text, font 12pt. Khách hàng nhìn slide rồi... nhìn điện thoại. Đủ rồi! Hôm nay mình sẽ hướng dẫn bạn tạo slide chuyên nghiệp trong Impress — ít text, nhiều hình ảnh, và chuyên nghiệp."
+### ⏱️ Hook (30s)
 
-### Concept (2 phút)
-- Slide Layout: Title, Content, Two Content, Blank
-- Text Box: Insert → Text Box → Gõ text
-- Image: Insert → Image → Resize → Position
-- Shape: Insert → Basic Shapes
-- Slide Sorter: Xem tất cả slide
+> "Export PDF mất comment? Hôm nay mình sẽ hướng dẫn **Comment, Record Changes** — review tài liệu chuyên nghiệp!"
 
-### Live Demo (4 phút)
-1. Tạo Title Slide → Format title
-2. Thêm slide Content → Bullet points
-3. Chèn ảnh → Resize → Position
-4. Chèn Shape → Fill color → Thêm text
-5. Slide Sorter → Rearrange
+### 💻 Thân bài
 
-### Pro-Tip (30 giây)
-"Mẹo: Khi trình bày, đừng đọc slide. Slide chỉ là Visual Aid — bạn phải NÓI thêm thông tin. Mỗi bullet point chỉ cần 3-5 từ gợi ý, còn lại bạn nói thêm. Nếu slide có quá nhiều text, bạn sẽ bịt đọc thay vì trình bày!"
+| Thời gian | Thao tác | Lời thoại |
+|---|---|---|
+| 0:30 | Insert → Comment | "Thêm comment" |
+| 0:50 | Track Changes → Record | "Theo dõi sửa đổi" |
+| 1:10 | Accept/Reject | "Duyệt thay đổi" |
+| 1:30 | Export PDF → Comments ✅ | "Giữ comment trong PDF" |
 
-### Outro (30 giây)
-"Vậy là bạn đã biết tạo slide cơ bản trong Impress. Bài tiếp theo, mình sẽ hướng dẫn Template & Master Slide — cách tạo slide template đẹp để tái sử dụng. Like & Subscribe!"
+### 👋 Outro
+
+> "Bài tiếp theo, mình sẽ hướng dẫn **OLE Objects** — chèn Calc vào Writer. Like & Subscribe!"
 
 ---
-*Bài 15: Impress Cơ Bản — Giáo Trình OpenOffice Toàn Diện*
+*Bài 4.1: Record Changes & Comments — ROADMAP OpenOffice*

@@ -1,228 +1,137 @@
-# BÀI 17: Animation & Transition
+# Bài 4.3: Bảo vệ tệp, Khóa ô (Protect Cells) & Giới thiệu Macro cơ bản
 
 ---
 
-## 1. STORYTELLING: "Slide 'Bay' Từ 20 Direction Khác Nhau"
+## PHẦN A: STORYTELLING
 
-Em Sơn — sinh viên năm 3 Đại học Truyền thông — kể: "Mình làm slide thuyết trình môn Media. Mình thêm animation cho TỪNG bullet point:Appear, Fly In, Bounce, Zoom, Spin... Mỗi point một animation khác nhau. Kết quả? Slide chạy như phim hoạt hình, giảng viên phải nói: 'Em ơi, tắt hết animation đi,老师 không đọc được!'"
+### "File tính lương bị nhân viên sửa công thức — sếp phát hiện!"
 
-Sơn đã mắc lỗi: **quá nhiều animation**. Animation trong presentation chỉ nên là **hỗ trợ**, không phải **trò giải trí**. Quá nhiều animation gây phân tâm và làm mất chuyên nghiệp.
+Em Mai — nhân viên HR — gửi file tính lương cho 200 nhân viên xem. Có nhân viên sửa công thức lương trong Calc — thay hệ số 1.5 thành 2.0! Sếp phát hiện, nói: "Sao em không khóa ô công thức?"
 
-Bài này sẽ hướng dẫn bạn cách dùng **Animation** và **Transition** một cách chuyên nghiệp trong Impress.
+Giải pháp: **Protect Cells** — khóa ô công thức, chỉ cho sửa ô dữ liệu.
 
 ---
 
-## 2. KHÁI NIỆM
-
-### Metadata
+## PHẦN B: KHÁI NIỆM CỐT LÕI
 
 | Thuộc tính | Giá trị |
 |---|---|
-| Chủ đề | Animation & Transition Trong Impress |
-| Đối tượng | Sinh viên, Nhân viên văn phòng |
-| Độ khó | ⭐⭐ (Cơ bản) |
-| Thời gian học | 45 phút |
-| Tiên quyết | Bài 15, 16 |
-| Từ khóa | Animation, Transition, Entrance, Emphasis, Exit, Motion Path, AutoPlay, Click |
+| **Hook** | File tính lương bị sửa công thức |
+| **Prerequisites** | Bài 1.1-4.2 |
+| **Outcomes** | Protect file, Protect Cells, Record Macro |
 
-### 5-Min Review
-
-Trong 5 phút, bạn cần记得:
-
-1. **Transition** = Hiệu ứng chuyển slide (Fade, Wipe, Slide, Push)
-2. **Animation** = Hiệu ứng cho đối tượng trên slide (Appear, Fly, Zoom)
-3. **Entrance** = Hiệu ứng xuất hiện
-4. **Emphasis** = Hiệu ứng nhấn mạnh
-5. **Exit** = Hiệu ứng biến mất
-
-### ASCII Art: Animation & Transition
+### Protection & Macro
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│              ANIMATION & TRANSITION SYSTEM                      │
-├─────────────────────────────────────────────────────────────────┤
-│                                                                 │
-│  TRANSITIONS (Chuyển slide):                                    │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │  Slide 1    ──Fade──▶    Slide 2    ──Wipe──▶  Slide 3 │   │
-│  │                                                         │   │
-│  │  TYPES:                                                 │   │
-│  │  • Fade: Mờ dần                                       │   │
-│  │  • Wipe: Quét từ trái sang phải                       │   │
-│  │  • Slide: Trượt sang                                  │   │
-│  │  • Push: Đẩy sang                                     │   │
-│  │  • Cover: Phủ lên                                     │   │
-│  │  • Dissolve: tan dần                                  │   │
-│  │  • None: Không transition                             │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                                                                 │
-│  ANIMATIONS (Cho đối tượng):                                    │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │  ENTRANCE (Xuất hiện):                                 │   │
-│  │  • Appear: Hiện ra                                    │   │
-│  │  • Fly In: Bay vào từ cạnh                            │   │
-│  │  • Zoom: Phóng to                                     │   │
-│  │  • Fade In: Mờ dần hiện ra                            │   │
-│  │                                                         │   │
-│  │  EMPHASIS (Nhấn mạnh):                                │   │
-│  │  • Grow: Phóng to                                     │   │
-│  │  • Spin: Quay                                         │   │
-│  │  • Color: Đổi màu                                     │   │
-│  │                                                         │   │
-│  │  EXIT (Biến mất):                                     │   │
-│  │  • Disappear: Biến mất                                │   │
-│  │  • Fly Out: Bay ra                                    │   │
-│  │  • Fade Out: Mờ dần biến mất                          │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                                                                 │
-│  TRIGGER:                                                      │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │  On Click: Chạy khi nhấp chuột                         │   │
-│  │  With Previous: Chạy cùng hiệu ứng trước              │   │
-│  │  After Previous: Chạy sau hiệu ứng trước              │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                                                                 │
-└─────────────────────────────────────────────────────────────────┘
+PROTECT FILE:
+→ File → Save As → Password
+→ Người khác cần password để mở/sửa
+
+PROTECT CELLS:
+→ Format → Cells → Cell Protection → Locked ✅
+→ Tools → Protect Document → Sheet → Password
+→ Chỉ ô KHÔNG locked mới sửa được
+
+RECORD MACRO:
+→ Tools → Macros → Record Macro
+→ Quay lại thao tác → Lưu thành code
+→ Run Macro để chạy lại tự động
 ```
 
 ---
 
-## 3. THỰC HÀNH
+## PHẦN C: THỰC HÀNH TỪNG BƯỚC
 
-### Bài tập 1: Thêm Transition
-
-```
-1. Chọn slide cần thêm transition
-2. Slide Show → Slide Transition
-3. Chọn hiệu ứng: "Fade"
-4. Speed: Medium
-5. Apply to All Slides (nếu muốn tất cả cùng transition)
-```
-
-**Các Transition phổ biến:**
-```
-- Fade: Mờ dần — Nhẹ nhàng, chuyên nghiệp ✅
-- Wipe: Quét — Nhanh gọn, hiện đại ✅
-- Slide: Trượt — Tự nhiên
-- Push: Đẩy — Mạnh mẽ
-- None: Không transition — Đơn giản nhất ✅
-```
-
-### Bài tập 2: Thêm Animation
+**Bước 1: Bảo vệ file bằng Password**
 
 ```
-1. Chọn đối tượng (text box, ảnh, shape)
-2. Slide Show → Custom Animation
-3. Add → Entrance → "Appear"
-4. Speed: Medium
-5. Trigger: "On Click"
+1. File → Save As
+2. Click "Save with password"
+3. Enter password → OK
+4. File được bảo vệ!
 ```
 
-**Thêm nhiều animation:**
-```
-1. Chọn bullet point 1 → Add → Entrance → Appear
-2. Chọn bullet point 2 → Add → Entrance → Appear
-3. Chọn bullet point 3 → Add → Entrance → Appear
-4. Reorder: Kéo lên/xuống để sắp xếp thứ tự
-5. Trigger: Point 1 = On Click, Point 2 = After Previous, Point 3 = After Previous
-```
-
-### Bài tập 3: Animation Chuyên Nghiệp
-
-**Tạo hiệu ứng "reveal":**
-```
-1. Tạo text box với 3 bullet points
-2. Chọn text box → Custom Animation
-3. Add → Entrance → "Appear"
-4. Direction: "From Left"
-5. Trigger: On Click
-6. Speed: Medium
-→ Mỗi lần nhấp chuột, 1 bullet point hiện ra!
-```
-
-### Bài tập 4: Xóa & Chỉnh Sửa Animation
+**Bước 2: Khóa ô công thức**
 
 ```
-1. Custom Animation → Chọn animation cần xóa
-2. Remove (hoặc Delete key)
-3. Hoặc: Chọn animation → Change → Chọn hiệu ứng mới
-4. Hoặc: Double-click animation → Thay đổi speed, trigger
+1. Chọn ô công thức (C1:C100)
+2. Format → Cells → Tab "Cell Protection"
+3. Tích: "Locked" ✅
+4. OK
+```
+
+**Bước 3: Bảo vệ Sheet**
+
+```
+1. Tools → Protect Document → Sheet
+2. Enter password
+3. Chỉ các ô KHÔNG locked mới sửa được
+4. Các ô locked → không thể sửa!
+```
+
+**Bước 4: Record Macro**
+
+```
+1. Tools → Macros → Record Macro
+2. Tên: "FormatHeader"
+3. OK → Thực hiện thao tác
+4. Tools → Macros → Stop Recording
+```
+
+**Bước 5: Run Macro**
+
+```
+1. Tools → Macros → Run Macro
+2. Chọn "FormatHeader"
+3. Run → Thao tác tự động thực hiện!
 ```
 
 ---
 
-## 4. INFOGRAPHIC + CHEATSHEET
-
-### Animation Rules
+## PHẦN D: BLUEPRINT INFOGRAPHIC + CHEATSHEET
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│              ANIMATION RULES                                 │
+│         PROTECTION & MACRO CHEAT SHEET                      │
 ├─────────────────────────────────────────────────────────────┤
+│  PROTECT FILE:    File → Save As → Password                │
+│  LOCK CELLS:      Format → Cells → Cell Protection → Locked│
+│  PROTECT SHEET:   Tools → Protect Document → Sheet         │
+│  RECORD MACRO:    Tools → Macros → Record Macro            │
+│  RUN MACRO:       Tools → Macros → Run Macro               │
+│  EDIT MACRO:      Tools → Macros → Edit Macros             │
 │                                                             │
-│  ✅ NÊN DÙNG:                                               │
-│  → Fade In/Out cho bullet points                            │
-│  → Appear cho nội dung reveal từng phần                    │
-│  → Slide cho transitions giữa slide                        │
-│  → 1-2 types animation per slide                           │
-│                                                             │
-│  ❌ KHÔNG NÊN DÙNG:                                         │
-│  → Spin, Bounce, Fly — quá lòe loẹt                       │
-│  → Quá nhiều animation (>3 types)                         │
-│  → Animation cho MỌI đối tượng                             │
-│  → Sound effects (trừ khi thật sự cần)                    │
-│                                                             │
-│  🎯 QUY TẮC:                                                │
-│  → Animation hỗ trợ nội dung, không thay thế              │
-│  → Nếu slide có thể hoạt động tốt KHÔNG animation → OK   │
-│  → Practice: Nếu animation mất >5s → quá dài             │
-│                                                             │
+│  ✅ LUÔN khóa ô công thức khi gửi file cho người khác    │
+│  ✅ Record Macro để tự động hóa thao tác lặp             │
+│  ✅ Backup file TRƯỚC khi chạy Macro                      │
 └─────────────────────────────────────────────────────────────┘
 ```
 
-### Best Practices
+### 💡 "AHA!" Moment
 
-```
-✅ NÊN:
-  → Dùng transition nhất quán cho tất cả slide
-  → Fade hoặc None cho presentation chuyên nghiệp
-  → Appear cho bullet points (reveal từng phần)
-  → Set speed: Medium (không quá nhanh, không quá chậm)
-  → Apply to All Slides khi dùng cùng transition
-
-❌ KHÔNG nên:
-  → Mỗi slide 1 transition khác nhau
-  → Quá nhiều animation types
-  → Animation speed: Very Slow hoặc Very Fast
-  → Dùng sound effects cho animation
-```
+> **Mẹo gấp 10 lần:** Để khóa ô công thức: (1) Chọn ô → Format → Cells → Locked ✅, (2) Tools → Protect Document → Sheet → Password. Chỉ ô locked mới bị khóa!
 
 ---
 
-## 5. YOUTUBE SCRIPT
+## PHẦN E: YOUTUBE VIDEO SCRIPT
 
-### Hook (30 giây)
-"Bạn thêm animation cho từng bullet point: Appear, Fly In, Bounce, Zoom, Spin... Slide chạy như phim hoạt hình! Giảng viên nói: 'Em ơi, tắt hết đi!' Đủ rồi! Hôm nay mình sẽ hướng dẫn Animation & Transition CHUYÊN NGHIỆP."
+### ⏱️ Hook (30s)
 
-### Concept (2 phút)
-- Transition: Fade, Wipe, Slide, Push, None
-- Animation: Appear, Fly, Zoom, Fade
-- Trigger: On Click, After Previous, With Previous
-- Speed: Slow, Medium, Fast
-- Rule: Ít hơn là nhiều hơn
+> "File tính lương bị nhân viên sửa công thức? Đủ rồi! Hôm nay mình sẽ hướng dẫn **Bảo vệ tệp, Protect Cells, và Macro** — không ai sửa được nữa!"
 
-### Live Demo (3 phút)
-1. Slide 1: Transition → Fade → Medium
-2. Text box → Custom Animation → Appear
-3. Bullet points → Appear → After Previous
-4. Thêm 1 ảnh → Fly In → On Click
-5. So sánh: Slide có animation vs quá nhiều animation
+### 💻 Thân bài
 
-### Pro-Tip (30 giây)
-"Mẹo: Nếu bạn không chắc nên dùng animation nào, hãy dùng FADE. Fade là animation an toàn nhất — nhẹ nhàng, chuyên nghiệp, phù hợp mọi ngữ cảnh. Khi nào bạn chắc chắn cần animation mạnh hơn, hãy thử các loại khác."
+| Thời gian | Thao tác | Lời thoại |
+|---|---|---|
+| 0:30 | Save As → Password | "Bảo vệ file" |
+| 0:50 | Format → Cells → Locked | "Khóa ô công thức" |
+| 1:10 | Protect Sheet → Password | "Bảo vệ sheet" |
+| 1:30 | Record Macro | "Quay macro" |
+| 1:50 | Run Macro | "Chạy macro" |
 
-### Outro (30 giây)
-"Vậy là bạn đã biết dùng Animation & Transition trong Impress. Bài tiếp theo — bài cuối cùng về Impress — mình sẽ hướng dẫn Presenter Console và Export PDF. Like & Subscribe!"
+### 👋 Outro
+
+> "Kết thúc TOÀN BỘ giáo trình! Bạn đã biết từ Font chuẩn Writer đến Macro Calc. Chúc bạn thành công! Like & Subscribe để không bỏ lỡ giáo trình mới!"
 
 ---
-*Bài 17: Animation & Transition — Giáo Trình OpenOffice Toàn Diện*
+*Bài 4.3: Bảo vệ tệp, Protect Cells & Macro — ROADMAP OpenOffice*

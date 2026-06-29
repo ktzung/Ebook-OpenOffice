@@ -1,221 +1,175 @@
-# BÀI 8: Review, Comment & Track Changes
+# Bài 2.6: Hàm xử lý văn bản LEFT, RIGHT, MID, LEN — Cắt bóc mã nhân viên/sản phẩm
 
 ---
 
-## 1. STORYTELLING: "Bản Thảo Mất Hết Comment Của Thầy"
+## PHẦN A: STORYTELLING
 
-Em Linh — sinh viên năm 3 Đại học Khoa học Xã hội & Nhân văn — kể: "Em nộp bản thảo luận văn cho thầy hướng dẫn. Thầy review xong, thêm comment gợi ý sửa. Em nhận lại file, mở ra... không thấy comment nào! Thầy nói: 'Em export PDF rồi gửi lại thầy. Comment nằm trong file .odt, export PDF sẽ mất!'"
+### "Tách mã nhân viên từ chuỗi 'NV-2024-001' — gõ tay 500 lần!"
 
-Linh đã mắc lỗi: **export PDF mà không giữ lại comment**. Khi export PDF, Writer mặc định KHÔNG hiển thị comment. Để giữ comment, bạn phải chọn "Comments" trong tùy chọn export.
+Em Hằng — nhân viên HR — có cột "Mã nhân viên" dạng: "NV-2024-001", "NV-2024-002"... Sếp yêu cầu: "Tách phần số thứ tự (001, 002...) ra cột riêng." Hằng ngồi copy từng cái... 500 lần!
 
-Mình chỉ cho Linh cách export PDF giữ comment, và cách dùng **Track Changes** để theo dõi các thay đổi. "Giờ em biết cách rồi, không bao giờ mất comment nữa!"
-
-Bài này sẽ hướng dẫn bạn cách dùng **Review, Comment, và Track Changes** trong Writer — những tính năng cần thiết khi làm việc nhóm.
+Giải pháp: Dùng **RIGHT()** hoặc **MID()** để tự động cắt chuỗi.
 
 ---
 
-## 2. KHÁI NIỆM
+## PHẦN B: KHÁI NIỆM CỐT LÕI
 
 ### Metadata
 
 | Thuộc tính | Giá trị |
 |---|---|
-| Chủ đề | Review, Comment & Track Changes Trong Writer |
-| Đối tượng | Sinh viên, Nhóm làm việc |
-| Độ khó | ⭐⭐ (Cơ bản) |
-| Thời gian học | 45 phút |
-| Tiên quyết | Bài 3, 4 |
-| Từ khóa | Comment, Track Changes, Review, Accept, Reject, Compare Document |
+| **Hook** | Tách mã nhân viên từ chuỗi — gõ tay 500 lần |
+| **Prerequisites** | Bài 2.1-2.5 |
+| **Outcomes** | Thành thạo LEFT, RIGHT, MID, LEN để xử lý chuỗi |
 
-### 5-Min Review
-
-Trong 5 phút, bạn cần nhớ:
-
-1. **Comment** = Ghi chú bên lề, không thay đổi nội dung
-2. **Track Changes** = Ghi lại mọi thay đổi (thêm, xóa, sửa)
-3. **Accept/Reject** = Chấp nhận hoặc từ chối từng thay đổi
-4. **Compare Document** = So sánh 2 version
-5. **Export PDF giữ comment** = File → Export as PDF → Include Comments
-
-### ASCII Art: Review System
+### 4 hàm cắt chuỗi
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│              WRITER REVIEW SYSTEM                               │
-├─────────────────────────────────────────────────────────────────┤
-│                                                                 │
-│  COMMENT (Ghi chú):                                            │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │  Đây là đoạn văn bản cần được review.                 │   │
-│  │                                                         │   │
-│  │  ┌──────────────────────┐                              │   │
-│  │  │ 💬 Comment:          │                              │   │
-│  │  │ "Cần thêm nguồn     │                              │   │
-│  │  │  tham khảo cho đoạn  │                              │   │
-│  │  │  này"                │                              │   │
-│  │  └──────────────────────┘                              │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                                                                 │
-│  TRACK Changes (Theo dõi thay đổi):                             │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │  Đây là đoạn ← text bị XÓA (đỏ, gạch ngang)         │   │
-│  │  Đây là đoạn ← text được THÊM (xanh, underline)       │   │
-│  │                                                         │   │
-│  │  → Mỗi thay đổi được ghi lại với tên người sửa       │   │
-│  │  → Có thể Accept hoặc Reject từng thay đổi            │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                                                                 │
-│  COMPARE Document (So sánh):                                    │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │  Version A (trước)  ←→  Version B (sau)               │   │
-│  │  → Tự động hiển thị thay đổi                          │   │
-│  │  → Accept/Reject từng thay đổi                        │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                                                                 │
-└─────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────┐
+│           4 HÀM CẮT CHUỖI                                 │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  LEFT(text, num_chars):                                     │
+│  → Lấy num_chars ký tự ĐẦU chuỗi                         │
+│  → LEFT("NV-2024-001", 2) = "NV"                          │
+│                                                             │
+│  RIGHT(text, num_chars):                                    │
+│  → Lấy num_chars ký tự CUỐI chuỗi                        │
+│  → RIGHT("NV-2024-001", 3) = "001"                        │
+│                                                             │
+│  MID(text, start_num, num_chars):                           │
+│  → Lấy num_chars ký tự TỪ vị trí start_num               │
+│  → MID("NV-2024-001", 4, 4) = "2024"                     │
+│                                                             │
+│  LEN(text):                                                 │
+│  → Đếm số ký tự trong chuỗi                              │
+│  → LEN("NV-2024-001") = 12                                │
+│                                                             │
+│  VÍ DỤ THỰC TẾ:                                            │
+│  "NV-2024-001"                                             │
+│  LEFT → "NV" (mã loại)                                    │
+│  MID(4,4) → "2024" (năm)                                  │
+│  RIGHT(3) → "001" (số thứ tự)                             │
+│  LEN → 12 (độ dài)                                        │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+```
+
+### 5-Minute Review
+
+| Hàm | Cú pháp | Ví dụ | Kết quả |
+|---|---|---|---|
+| LEFT | LEFT(text, n) | =LEFT("NV-001",2) | "NV" |
+| RIGHT | RIGHT(text, n) | =RIGHT("NV-001",3) | "001" |
+| MID | MID(text, start, n) | =MID("NV-001",4,4) | "2024" |
+| LEN | LEN(text) | =LEN("NV-001") | 7 |
+
+---
+
+## PHẦN C: THỰC HÀNH TỪNG BƯỚC
+
+### Các bước thao tác
+
+**Bước 1: Tách mã loại (LEFT)**
+
+```
+1. A1: "NV-2024-001"
+2. B1: =LEFT(A1, 2)
+3. Kết quả: "NV"
+4. Copy B1 → B100 → Tự động tách cho 100 dòng
+```
+
+**Bước 2: Tách số thứ tự (RIGHT)**
+
+```
+1. C1: =RIGHT(A1, 3)
+2. Kết quả: "001"
+3. Copy → Tự động tách
+```
+
+**Bước 3: Tách năm (MID)**
+
+```
+1. D1: =MID(A1, 4, 4)
+2. Kết quả: "2024"
+```
+
+**Bước 4: Đếm độ dài (LEN)**
+
+```
+1. E1: =LEN(A1)
+2. Kết quả: 12
+3. Dùng để validate: =IF(LEN(A1)=12, "Đúng", "Sai")
+```
+
+**Bước 5: Kết hợp — Validate mã nhân viên**
+
+```
+1. F1: =IF(AND(LEFT(A1,2)="NV", LEN(A1)=12), "Hợp lệ", "Không hợp lệ")
+2. Kết quả: "Hợp lệ"
 ```
 
 ---
 
-## 3. THỰC HÀNH
+## PHẦN D: BLUEPRINT INFOGRAPHIC + CHEATSHEET
 
-### Bài tập 1: Thêm Comment
-
-```
-1. Chọn đoạn văn cần comment
-2. Insert → Comment (hoặc Ctrl+Alt+C)
-3. Hiện khung comment bên phải
-4. Gõ nội dung comment
-5. Click ra ngoài để đóng comment
-```
-
-**Quản lý Comment:**
-```
-- Right-click comment → Reply (trả lời comment)
-- Right-click comment → Delete (xóa comment)
-- View → Comments (hiển thị/ẩn tất cả comment)
-- Click comment → Jump to comment location
-```
-
-### Bài tập 2: Bật Track Changes
+### 🎨 Bố cục tổng thể
 
 ```
-1. Edit → Track Changes → Record Changes
-2. Hoặc: Ctrl+Shift+C
-3. Bây giờ mọi thay đổi sẽ được ghi lại
+┌─────────────────────────────────────────────────────────────┐
+│         HÀM CẮT CHUỖI CHEAT SHEET                          │
+├─────────────────────────────────────────────────────────────┤
+│  LEFT(text, n)  → Lấy n ký tự ĐẦU                       │
+│  RIGHT(text, n) → Lấy n ký tự CUỐI                      │
+│  MID(text, s, n)→ Lấy n ký tự TỪ vị trí s               │
+│  LEN(text)      → Đếm số ký tự                           │
+│                                                             │
+│  "NV-2024-001"                                             │
+│  ├─ LEFT(2) → "NV"     (mã loại)                         │
+│  ├─ MID(4,4) → "2024"  (năm)                             │
+│  ├─ RIGHT(3) → "001"   (số thứ tự)                       │
+│  └─ LEN → 12 (độ dài)                                    │
+│                                                             │
+│  ✅ Kết hợp với IF để validate dữ liệu                   │
+│  ✅ Dùng FIND() để tìm vị trí ký tự phân cách            │
+└─────────────────────────────────────────────────────────────┘
 ```
 
-**Thử thay đổi:**
-```
-1. Gõ thêm chữ mới → Hiện màu xanh, underline
-2. Xóa chữ cũ → Hiện màu đỏ, gạch ngang
-3. Sửa chữ → Xóa cũ + Thêm mới
-4. Mỗi thay đổi có tên người sửa + thời gian
-```
+### 💡 "AHA!" Moment
 
-**Hiển thị/Ẩn Track Changes:**
-```
-- Edit → Track Changes → Record Changes (bật/tắt)
-- Edit → Track Changes → Show Changes (hiển thị/ẩn)
-```
+> **Mẹo gấp 10 lần:** Để tách dữ liệu từ chuỗi có delimiter (dấu phân cách), dùng **FIND()** để tìm vị trí delimiter, rồi dùng **LEFT/MID/RIGHT** cắt. Ví dụ: `=LEFT(A1, FIND("-",A1)-1)` lấy phần trước dấu "-".
 
-### Bài tập 3: Accept/Reject Changes
+### 📋 CheatSheet Phím tắt Bài 2.6
 
-```
-1. Edit → Track Changes → Accept or Reject Changes
-2. Hiện dialog với danh sách thay đổi
-3. Duyệt từng thay đổi:
-   - Accept: Giữ thay đổi
-   - Reject: Quay lại nội dung cũ
-   - Accept All: Chấp nhận tất cả
-   - Reject All: Từ chối tất cả
-4. Close
-```
-
-**Accept/Reject nhanh:**
-```
-- Right-click trên text đã thay đổi → Accept Change / Reject Change
-- Ctrl+Alt+A: Accept Change tiếp theo
-- Ctrl+Alt+R: Reject Change tiếp theo
-```
-
-### Bài tập 4: Compare Document
-
-```
-1. Edit → Compare Document
-2. Chọn file so sánh: "BảnGốc.odt"
-3. Writer so sánh và hiển thị thay đổi
-4. Accept/Reject từng thay đổi
-```
-
-### Bài tập 5: Export PDF Giữ Comment
-
-```
-1. File → Export as PDF
-2. Tab "Initial View":
-   - Show: Comments ✅
-3. Tab "User Interface":
-   - Display mode: "Use document settings"
-4. Export → PDF giữ lại comment!
-```
+| Hàm | Cú pháp | Mô tả |
+|---|---|---|
+| `LEFT` | LEFT(text, n) | Lấy n ký tự đầu |
+| `RIGHT` | RIGHT(text, n) | Lấy n ký tự cuối |
+| `MID` | MID(text, start, n) | Lấy n ký tự từ vị trí start |
+| `LEN` | LEN(text) | Đếm ký tự |
+| `FIND` | FIND(find, text) | Tìm vị trí ký tự |
 
 ---
 
-## 4. INFOGRAPHIC + CHEATSHEET
+## PHẦN E: YOUTUBE VIDEO SCRIPT
 
-### Review Shortcuts
+### ⏱️ Hook (30s)
 
-| Shortcut | Hành động |
-|---|---|
-| `Ctrl+Alt+C` | Thêm Comment |
-| `Ctrl+Shift+C` | Bật/Tắt Track Changes |
-| `Ctrl+Alt+A` | Accept Change tiếp theo |
-| `Ctrl+Alt+R` | Reject Change tiếp theo |
-| `Ctrl+F` | Find → Tìm trong comment |
+> "Bạn tách mã nhân viên 'NV-2024-001' ra 3 cột: mã loại, năm, số thứ tự — gõ tay 500 lần? Đủ rồi! Hôm nay mình sẽ hướng dẫn LEFT, RIGHT, MID, LEN — 4 hàm cắt chuỗi siêu nhanh."
 
-### Best Practices
+### 💻 Thân bài (Live Demo)
 
-```
-✅ NÊN:
-  → Bật Track Changes khi review文档
-  → Dùng Comment cho gợi ý, Track Changes cho thay đổi trực tiếp
-  → Accept/Reject trước khi submit bản cuối
-  → Export PDF giữ comment khi cần chia sẻ
-  → Dùng Compare Document khi có nhiều version
+| Thời gian | Thao tác | Lời thoại |
+|---|---|---|
+| 0:30 | =LEFT(A1,2) | "Tách mã loại: NV" |
+| 0:50 | =RIGHT(A1,3) | "Tách số thứ tự: 001" |
+| 1:10 | =MID(A1,4,4) | "Tách năm: 2024" |
+| 1:30 | =LEN(A1) | "Đếm ký tự: 12" |
+| 1:50 | =IF + LEFT + LEN | "Validate mã nhân viên" |
 
-❌ KHÔNG nên:
-  → Export PDF mà không giữ comment
-  → Bật Track Changes khi không cần (file sẽ nặng hơn)
-  → Accept All mà không kiểm tra từng thay đổi
-  → Để Track Changes bật khi gửi bản cuối
-```
+### 👋 Outro
+
+> "Bài tiếp theo, mình sẽ hướng dẫn **Hàm chuẩn hóa văn bản** — TRIM, UPPER, LOWER, CONCATENATE. Like & Subscribe!"
 
 ---
-
-## 5. YOUTUBE SCRIPT
-
-### Hook (30 giây)
-"Bạn gửi bản thảo cho thầy review, thầy thêm comment gợi ý sửa. Bạn nhận lại file, export PDF... comment biến mất! Hoặc worse hơn: bạn bật Track Changes nhưng quên tắt, file gửi đi đầy vết đỏ xóa sửa. Hôm nay mình sẽ hướng dẫn Review, Comment, và Track Changes đúng cách."
-
-### Concept (2 phút)
-- Comment: Insert → Comment → Ghi chú bên lề
-- Track Changes: Edit → Track Changes → Record Changes
-- Accept/Reject: Chấp nhận hoặc từ chối thay đổi
-- Compare Document: So sánh 2 version
-- Export PDF giữ comment: Include Comments ✅
-
-### Live Demo (4 phút)
-1. Gõ văn bản → Insert → Comment → Gõ gợi ý
-2. Bật Track Changes → Thêm/xóa text → Hiện màu đỏ/xanh
-3. Accept/Reject từng thay đổi
-4. Compare Document → So sánh 2 version
-5. Export PDF → Include Comments → Kiểm tra kết quả
-
-### Pro-Tip (30 giây)
-"Mẹo: Khi gửi file cho người khác review, hãy gửi file .odt (không phải .docx). File .odt giữ được đầy đủ comment và track changes. File .docx khi mở trong Writer có thể mất một số tính năng review. Luôn gửi file gốc!"
-
-### Outro (30 giây)
-"Vậy là bạn đã biết cách dùng Review, Comment, và Track Changes trong Writer. Từ giờ, làm việc nhóm sẽ hiệu quả hơn rất nhiều! Kết thúc chương Writer, bài tiếp theo mình sẽ bắt đầu chương Calc — Bảng tính. Like & Subscribe!"
-
----
-*Bài 8: Review, Comment & Track Changes — Giáo Trình OpenOffice Toàn Diện*
+*Bài 2.6: Hàm cắt chuỗi LEFT/RIGHT/MID/LEN — ROADMAP OpenOffice*
